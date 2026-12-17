@@ -16,6 +16,11 @@ jobs:
         with:
           repository: "KiaraGale/Sonic-Mania-Decomp-Extra-Slot-Amy"
           path: "Sonic-Mania-Decompilation"
+      - name: Checkout Official Mania (for CMakeLists)
+        uses: actions/checkout@v4
+        with:
+          repository: "RSDKModding/Sonic-Mania-Decompilation"
+          path: "Official-Mania"
       - name: Checkout Example-Mods
         uses: actions/checkout@v4
         with:
@@ -39,9 +44,9 @@ jobs:
       - name: Setup RSDKv5 & mods symlinks
         run: |
           rm -rf Game
+          cp Official-Mania/CMakeLists.txt Sonic-Mania-Decompilation/CMakeLists.txt
           mkdir -p $PWD/Sonic-Mania-Decompilation/dependencies
           rm -rf $PWD/Sonic-Mania-Decompilation/dependencies/RSDKv5
-          curl -L -o $PWD/Sonic-Mania-Decompilation/CMakeLists.txt https://githubusercontent.com
           ln -s $PWD $PWD/Sonic-Mania-Decompilation/dependencies/RSDKv5
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/ManiaTouchControls/GameAPI
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/UltrawideMania/GameAPI
