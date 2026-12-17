@@ -41,6 +41,7 @@ jobs:
           rm -rf Game
           mkdir -p $PWD/Sonic-Mania-Decompilation/dependencies
           rm -rf $PWD/Sonic-Mania-Decompilation/dependencies/RSDKv5
+          curl -L -o $PWD/Sonic-Mania-Decompilation/CMakeLists.txt https://githubusercontent.com
           ln -s $PWD $PWD/Sonic-Mania-Decompilation/dependencies/RSDKv5
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/ManiaTouchControls/GameAPI
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/UltrawideMania/GameAPI
@@ -78,4 +79,3 @@ jobs:
         with:
           name: v5-android-esa
           path: artifacts
-
