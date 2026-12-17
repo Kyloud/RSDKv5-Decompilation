@@ -10,7 +10,7 @@ jobs:
       - name: Checkout KiaraGale RSDKv5 Engine
         uses: actions/checkout@v4
         with:
-          repository: "KiaraGale/RSDKv5-Decompilation"
+          repository: "KiaraGale/RSDKv5-Decompilation-Android-Detect"
           submodules: recursive
       - name: Checkout Sonic Mania (Extra Slot Amy)
         uses: actions/checkout@v4
