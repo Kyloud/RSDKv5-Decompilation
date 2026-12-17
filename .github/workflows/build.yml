@@ -40,8 +40,9 @@ jobs:
       - name: Setup RSDKv5 dependencies
         working-directory: ./dependencies/android
         run: |
-          curl -L -O https://xiph.org
-          curl -L -O https://xiph.org
+          HOST="downloads.xiph.org/releases"
+          curl -L -O "https://${HOST}/ogg/libogg-1.3.5.zip"
+          curl -L -O "https://${HOST}/theora/libtheora-1.1.1.zip"
           unzip \*.zip
           rm *.zip
           rsync -ar libogg-*/* libogg
@@ -90,4 +91,3 @@ jobs:
         with:
           name: v5-android
           path: artifacts
-
